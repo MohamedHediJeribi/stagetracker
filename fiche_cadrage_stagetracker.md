@@ -1,7 +1,6 @@
 # FICHE DE CADRAGE PROJET
 ## Projet Fédérateur d'Ingénierie Logicielle — IRM 2A S1
 
-> Version de travail. Les points marqués « à valider » seront ajustés au fil du projet.
 
 ---
 
@@ -12,7 +11,7 @@
   1. **Mohamed Hedi Jeribi** — Chef de projet, backend FastAPI, modélisation PostgreSQL, Docker
   2. **Mohamed Ben Ghozzi** — Frontend React, intégration avec l'API
   3. **Ameni Lahmaier** — Tests pytest, relecture des pull requests, documentation et README
-- **Lien du dépôt GitHub :** https://github.com/MohamedHediJeribi/stagetracker (à valider)
+- **Lien du dépôt GitHub :** https://github.com/MohamedHediJeribi/stagetracker
 
 ---
 
@@ -73,9 +72,3 @@ StageTracker centralise ces candidatures dans une seule application. L'étudiant
 - **Transitions :** une candidature refusée ou abandonnée est figée. Une candidature en entretien peut passer à offre ou refusée.
 
 ---
-
-### 7. Points à décider en équipe
-
-- Le nom du dépôt GitHub (`stagetracker` proposé)
-- La répartition exacte des tâches par séance (voir le plan de suivi)
-- La date de fin de chaque séance, à faire coïncider avec les audits flash
