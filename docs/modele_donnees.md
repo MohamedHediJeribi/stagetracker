@@ -76,3 +76,51 @@ Quatre tables, reliées par des clés étrangères :
 - Les six statuts listés sont-ils suffisants ?
 - Le délai de 14 jours est-il bien le bon pour le MVP ?
 - Faut-il stocker une seule ville ou une adresse complète pour l'entreprise ?
+
+---
+
+## 5. Schéma entité-association
+
+Ce diagramme s'affiche directement sur GitHub. Il représente les quatre tables et leurs relations.
+
+```mermaid
+erDiagram
+    ENTREPRISE ||--o{ CANDIDATURE : "vise"
+    CANDIDATURE ||--o{ ENTRETIEN : "comporte"
+    CANDIDATURE ||--o{ HISTORIQUE_STATUT : "journalise"
+
+    ENTREPRISE {
+        int id PK
+        varchar nom UK
+        varchar ville
+        varchar site_web
+        timestamp created_at
+    }
+    CANDIDATURE {
+        int id PK
+        int entreprise_id FK
+        varchar poste
+        varchar type_contrat
+        date date_envoi
+        varchar statut
+        varchar lien_offre
+        timestamp created_at
+    }
+    ENTRETIEN {
+        int id PK
+        int candidature_id FK
+        timestamp date_heure
+        varchar type
+        varchar lieu_ou_lien
+        text notes
+    }
+    HISTORIQUE_STATUT {
+        int id PK
+        int candidature_id FK
+        varchar ancien_statut
+        varchar nouveau_statut
+        timestamp date_changement
+    }
+```
+
+**Lecture du diagramme.** Une entreprise peut viser plusieurs candidatures, et une candidature peut comporter plusieurs entretiens et plusieurs entrées d'historique. Les clés primaires sont notées PK, les clés étrangères FK et les clés uniques UK.

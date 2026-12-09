@@ -1,0 +1,25 @@
+# Base de données PostgreSQL 16 pour StageTracker (séance 2)
+# Lancement : docker compose up -d
+
+services:
+  db:
+    image: postgres:16
+    container_name: stagetracker_db
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "${POSTGRES_PORT}:5432"
+    volumes:
+      # Données persistantes : elles survivent à l'arrêt du conteneur
+      - stagetracker_pgdata:/var/lib/postgresql/data
+      # Script exécuté automatiquement au PREMIER démarrage uniquement
+      - ./init.sql:/docker-entrypoint-initdb.d/init-tables.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  stagetracker_pgdata:
