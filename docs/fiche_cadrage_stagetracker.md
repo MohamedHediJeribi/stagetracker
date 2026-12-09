@@ -10,7 +10,7 @@
 - **Membres de l'équipe :**
   1. **Mohamed Hedi Jeribi** — Chef de projet, backend FastAPI, modélisation PostgreSQL, Docker
   2. **Mohamed Ben Ghozzi** — Frontend React, intégration avec l'API
-  3. **Ameni Lahmaier** — Tests pytest, relecture des pull requests, documentation et README
+  3. **Emeni Lahmaier** — Tests pytest, relecture des pull requests, documentation et README
 - **Lien du dépôt GitHub :** https://github.com/MohamedHediJeribi/stagetracker
 
 ---
