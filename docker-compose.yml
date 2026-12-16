@@ -14,7 +14,7 @@ services:
       # Données persistantes : elles survivent à l'arrêt du conteneur
       - stagetracker_pgdata:/var/lib/postgresql/data
       # Script exécuté automatiquement au PREMIER démarrage uniquement
-      - ./init.sql:/docker-entrypoint-initdb.d/init-tables.sql:ro
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
       interval: 5s
