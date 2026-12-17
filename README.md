@@ -7,7 +7,7 @@
 ## 👥 L'Équipe
 - **Mohamed Hedi Jeribi** — Chef de projet, backend FastAPI, base de données, Docker
 - **Mohamed Ben Ghozzi** — Frontend React, intégration avec l'API
-- **Emeni Lahmaier** — Tests pytest, relecture des pull requests, documentation
+- **Ameni Lahmaier** — Tests pytest, relecture des pull requests, documentation
 
 ---
 
