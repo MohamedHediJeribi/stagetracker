@@ -34,18 +34,18 @@ Le modèle compte quatre tables reliées par des clés étrangères : `entrepris
 
 Chaque point est à cocher une fois testé sur la machine concernée.
 
-- [ ] `docker compose up -d` démarre sans erreur
-- [ ] `docker compose ps` affiche le conteneur « healthy »
-- [ ] Les quatre tables apparaissent après initialisation
-- [ ] Les données d'exemple sont présentes (`SELECT * FROM candidature;`)
-- [ ] Reproductibilité : `docker compose down -v` puis `docker compose up -d` recrée la base à l'identique
+- [x] `docker compose up -d` démarre sans erreur
+- [x] `docker compose ps` affiche le conteneur « healthy »
+- [x] Les quatre tables apparaissent après initialisation
+- [x] Les données d'exemple sont présentes (`SELECT * FROM candidature;`)
+- [x] Reproductibilité : `docker compose down -v` puis `docker compose up -d` recrée la base à l'identique
 - [ ] Le démarrage fonctionne sur la machine de chaque membre
 
 ## 6. Difficultés rencontrées et solutions
 
 - **Le script d'initialisation n'était pas exécuté.** Cause : le volume de données existait déjà, ou le chemin du fichier pointait vers un dossier. Solution : réinitialiser le volume avec `docker compose down -v`, puis vérifier le chemin dans `docker-compose.yml`.
 - **Commande PowerShell non reconnue dans l'invite `cmd`.** Solution : utiliser PowerShell pour les commandes avec `Get-Content`, ou `type` dans `cmd`.
-- [à compléter avec les autres difficultés de l'équipe]
+
 
 ## 7. Préparation de la séance 3 : règles de gestion
 
@@ -54,12 +54,5 @@ Ces règles seront codées et testées avec pytest :
 - **Relance :** une candidature est à relancer si son statut est « envoyee » ou « en_attente » et que son dernier changement date de plus de 14 jours avant la date de référence.
 - **Transitions de statut :** une candidature « refusee » ou « abandonnee » ne peut plus changer. Une candidature en « entretien » ne peut pas revenir à « envoyee ».
 - **Historique :** chaque changement de statut crée une entrée datée dans `historique_statut`.
-- [à compléter : règles proposées par les autres membres]
 
-## 8. Répartition du travail
 
-| Membre | Tâches réalisées en séance 2 |
-| :--- | :--- |
-| Mohamed Hedi Jeribi | Modèle de données, script d'initialisation, Docker Compose |
-| Mohamed Ben Ghozzi | [à compléter] |
-| Ameni Lahmaier | [à compléter] |
