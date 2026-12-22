@@ -1,0 +1,14 @@
+body { font-family: Arial, sans-serif; background: #f4f6fb; margin: 0; color: #1f2937; }
+.container { max-width: 960px; margin: 32px auto; padding: 0 16px; }
+h1 { color: #1f3864; }
+.formulaire { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.formulaire input, .formulaire select, .formulaire button { padding: 8px; font-size: 14px; }
+.formulaire button { background: #1f3864; color: white; border: none; cursor: pointer; }
+table { width: 100%; border-collapse: collapse; background: white; }
+th, td { padding: 8px 10px; border-bottom: 1px solid #e5e7eb; text-align: left; font-size: 14px; }
+th { background: #1f3864; color: white; }
+.badge { padding: 3px 8px; border-radius: 10px; font-size: 12px; }
+.badge-success { background: #d1fae5; color: #065f46; }
+.badge-warning { background: #fef3c7; color: #92400e; }
+.badge-muted { background: #e5e7eb; color: #374151; }
+.erreur { color: #b91c1c; }
