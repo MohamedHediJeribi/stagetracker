@@ -26,6 +26,7 @@ CREATE TABLE IF NOT EXISTS candidature (
                    CHECK (statut IN ('envoyee', 'en_attente', 'entretien',
                                      'refusee', 'offre', 'abandonnee')),
     lien_offre     VARCHAR(500),
+    remarque       TEXT,
     created_at     TIMESTAMP NOT NULL DEFAULT now()
 );
 
@@ -55,7 +56,6 @@ CREATE TABLE IF NOT EXISTS historique_statut (
 CREATE INDEX IF NOT EXISTS idx_candidature_statut ON candidature(statut);
 CREATE INDEX IF NOT EXISTS idx_historique_candidature ON historique_statut(candidature_id, date_changement);
 CREATE INDEX IF NOT EXISTS idx_entretien_candidature ON entretien(candidature_id);
-CREATE INDEX IF NOT EXISTS idx_candidature_entreprise ON candidature(entreprise_id);
 
 -- ===== PARTIE 2 : DONNÉES DE DÉMONSTRATION =====
 -- Entreprises (fictives)

@@ -1,7 +1,7 @@
 """Entités SQLAlchemy : miroir des tables de database/init.sql (pas de création de tables ici)."""
 from datetime import date, datetime
 
-from sqlalchemy import Date, DateTime, ForeignKey, String, func
+from sqlalchemy import Date, DateTime, ForeignKey, String, Text, func
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -29,6 +29,7 @@ class Candidature(Base):
     date_envoi: Mapped[date] = mapped_column(Date)
     statut: Mapped[str] = mapped_column(String(20))
     lien_offre: Mapped[str | None] = mapped_column(String(500))
+    remarque: Mapped[str | None] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
 
 
